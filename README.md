@@ -1,64 +1,60 @@
-# Order Flow Tracker
+# Setup Rush Order Flow
 
-**v2.6**: a **3D Surfaces** view. Switch to it from the top bar to see four
-time × Y × Z surfaces build in real time: order book liquidity by distance from
-the mid, an estimated liquidation map, funding and mark premium across every
-perp venue, and an open-interest / volume / delta profile by price. Drag to
-orbit, scroll to zoom and hover for values.
+An open-source, real-time order flow terminal from
+[Setup Rush](https://setuprush.com). Footprint charts, cumulative delta, order
+book, book imbalance, liquidations, open interest and funding, resting
+liquidity heatmaps and 3D surfaces, streamed live from 10 crypto exchanges.
 
-![orderflow. v2.6 3D Surfaces on All perps: cumulative order book depth with bids and asks either side of the mid, cross-venue funding and mark premium, and the cumulative volume profile by price building in real time](docs/media/orderflow-v2.6-demo.gif)
-
-**v2.5** — a liquid-glass redesign. The new default **Obsidian** theme is near
-monochrome, with hairline glass borders and frosted menus; colour is kept for
-buy / sell. The footprint's price and time axes scale by dragging, like
-TradingView, both heatmaps have calmer single-hue colours, and the studies
-dock and prior-day levels start folded away. Aggregated venues no longer split
-the footprint into duplicate candles when a slower exchange's prints arrive
-late.
-
-![orderflow. v2.5 terminal: the monochrome glass Obsidian theme on All perps, footprint tooltips on big-print bubbles and cells, the single-hue resting-liquidity and traded-volume heatmaps, open interest, venues and realized volatility studies, and the frosted venue picker](docs/media/orderflow-v2.5-demo.gif)
-
-**v2.4** — every crypto feed now runs on [Siebly](https://siebly.io)'s exchange
-SDKs, with managed heartbeats, reconnects and resubscription. Gate, KuCoin,
-Kraken and HTX join as new venues (10 exchanges, 19 markets), venue logos are
-proper brand tiles, and the Perp / Spot switch stays on your exchange and
-disables markets it does not have.
+![Setup Rush Order Flow on BTC across all perpetual venues: the footprint with session profile and VWAP, the order book, book imbalance and time & sales](docs/media/terminal-1440.png)
 
 <p>
-  <a href="https://siebly.io">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/media/siebly-logo-dark.svg">
-      <img alt="Siebly" src="docs/media/siebly-logo-light.svg" width="260">
-    </picture>
-  </a>
+  <img alt="The terminal at phone width" src="docs/media/terminal-390.png" width="280">
+  <img alt="The venue picker open over the terminal" src="docs/media/venue-picker.png" width="520">
 </p>
 
-Crypto market data is sourced through the [Siebly](https://siebly.io) exchange
-SDKs. See [Market data by Siebly](#market-data-by-siebly).
+It reads public market data only. It does not place trades, hold keys or
+connect to accounts.
 
-**v2.3** — venue logos on liquidation and block-print bubbles, 122 verified
-coins plus gold and silver perps and 20 FX pairs, and custom grid layouts you
-can save:
+## Run it
 
-![orderflow. v2.3 terminal: venue badges on footprint bubbles over the liquidity heatmap, the grouped instrument picker with gold and silver, the grid layout menu with presets and saved layouts, and block print alerts](docs/media/orderflow-v2.3-demo.gif)
+Needs Node.js 20 or newer.
 
-**v2.2** — resting-liquidity heatmap, absorption and iceberg markers, venues
-comparison, prior-session levels, liquidations, open interest and funding,
-alerts, replay and export:
+```bash
+git clone https://github.com/setuprush/orderflow.git
+cd orderflow
+npm install
+npm run dev
+```
 
-![orderflow. v2.2 terminal: resting-liquidity heatmap behind the footprint with absorption and iceberg markers, open interest, liquidations and venues studies, the alerts and indicators menus, replay and export](docs/media/orderflow-v2.2-demo.gif)
+Open [http://localhost:3000](http://localhost:3000). Crypto needs no keys.
+Forex needs a Finnhub key in `.env.local` (see
+[Environment configuration](#environment-configuration)).
 
-**v2.1** — the redesigned terminal:
+```bash
+npm test        # Jest suite
+npm run build   # production build
+npm run start   # serve the build
+```
 
-![orderflow. terminal: footprint chart with session profile and VWAP, order book, book imbalance, time & sales, cumulative delta, volume z-score and realized volatility](docs/media/orderflow-v2.1-demo.gif)
+## Credits
 
-Order Flow Tracker is a real-time market data terminal for studying executed
-volume, price distribution, liquidity, and market microstructure. It provides a
-compact analytical workspace for crypto markets and selected foreign-exchange
-pairs.
+This project is a fork of
+[Order Flow Tracker](https://github.com/zadescoxp/order-flow-screener) by
+[zadescoxp](https://github.com/zadescoxp), licensed under Apache-2.0. The
+market adapters, order-flow engine, analytics, charts, replay and 3D surfaces
+are upstream's work; Setup Rush changed the brand, the default theme and some
+labels. [NOTICE](NOTICE) lists the changes.
 
-The application is an analysis and screening tool. It does not place trades,
-manage orders, connect to brokerage accounts, or manage portfolios.
+Crypto market data is read through [Siebly](https://siebly.io)'s open-source
+exchange SDKs ([github.com/sieblyio](https://github.com/sieblyio), MIT). Coin
+and exchange logos come from web3icons (MIT). Fonts: Archivo, Big Shoulders
+Display and Geist Mono (SIL OFL 1.1).
+
+## License
+
+[Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The
+Setup Rush name and logo are trademarks of Setup Rush and are not covered by
+the license.
 
 ## Overview
 
@@ -428,14 +424,15 @@ The **Export** menu downloads:
 - Timeframe selection from one minute to four hours
 - Workspace presets for order-flow, liquidity, and volatility workflows
 - Terminal / 3D Surfaces view switch (persisted in the browser)
-- Theme selection (persisted in the browser); the default Obsidian theme is
-  monochrome glass, and every theme shares the glass material
+- Theme selection (persisted in the browser). The default Setup Rush theme is
+  flat and chamfered, with warm-white buys, red sells and one orange button;
+  upstream's Obsidian, Daylight, Forest, Neon, Graphite and Paper themes keep
+  their glass material
 - Studies dock that starts folded into one bar listing its studies; click it
   to expand, and use the Hide studies tab to fold it again (persisted)
 - Panel visibility menu (persisted in the browser)
 - Pointer-based panel resizing from visible borders
 - Responsive single-column layout on smaller screens
-- First-visit bug-report dialog with issue and direct-message options
 
 ## Supported markets
 
@@ -525,8 +522,8 @@ a static export would leave those two venues without data.
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/zadescoxp/order-flow-screener.git
-cd order-flow-tracker
+git clone https://github.com/setuprush/orderflow.git
+cd orderflow
 npm install
 ```
 
@@ -618,9 +615,9 @@ set +a
 docker build \
   --build-arg NEXT_PUBLIC_FINNHUB_API_KEY \
   --build-arg NEXT_PUBLIC_SITE_URL \
-  -t order-flow-tracker .
+  -t setuprush-orderflow .
 
-docker run --rm -p 3000:3000 order-flow-tracker
+docker run --rm -p 3000:3000 setuprush-orderflow
 ```
 
 `--build-arg NAME` with no `=` uses the variable already exported in the
@@ -632,7 +629,7 @@ Open [http://localhost:3000](http://localhost:3000).
 To publish the container on another port, set `PORT` and map that same port:
 
 ```bash
-docker run --rm -p 8080:8080 -e PORT=8080 order-flow-tracker
+docker run --rm -p 8080:8080 -e PORT=8080 setuprush-orderflow
 ```
 
 The base image is `node:22-alpine`, which satisfies the Node.js 20 or newer
@@ -669,6 +666,7 @@ again.
 app/
   page.tsx                 Application entry point
   globals.css              Global layout and theme styles
+  setup-rush.css           The Setup Rush theme (flat, chamfered)
 
 components/
   Terminal.tsx             Main terminal shell and panel layout
@@ -686,7 +684,7 @@ components/
   LiquidationsPanel.tsx    Liquidations per bucket and cascade state
   DepthOfMarket.tsx        Cumulative depth chart
   StatusBar.tsx            Feed health, lag and clock
-  Logo.tsx                 orderflow mark, wordmark and GitHub icon
+  Logo.tsx                 Setup Rush R mark, wordmark and GitHub icon
   AssetLogo.tsx            Coin and venue logos with monogram fallback
   IndicatorsMenu.tsx       Footprint indicator settings
   AlertsMenu.tsx           Alert rules, delivery and log
@@ -839,13 +837,6 @@ keys in reports.
 
 ## Market data by Siebly
 
-<a href="https://siebly.io">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/siebly-logo-dark.svg">
-    <img alt="Siebly" src="docs/media/siebly-logo-light.svg" width="220">
-  </picture>
-</a>
-
 Crypto market data is sourced through [Siebly](https://siebly.io)'s
 open-source JavaScript SDKs for crypto exchange APIs
 ([github.com/sieblyio](https://github.com/sieblyio)): `binance`, `bybit-api`,
@@ -853,9 +844,4 @@ open-source JavaScript SDKs for crypto exchange APIs
 `@siebly/kraken-api`, `@siebly/htx-api` and `@siebly/hyperliquid-api`. They
 handle each exchange's WebSocket connection, heartbeats, reconnects and
 resubscription; this terminal normalizes the data and runs the analytics.
-The SDKs are MIT licensed. The Siebly logo belongs to Siebly and is used here
-for attribution.
-
-## License
-
-Apache License 2.0.
+The SDKs are MIT licensed.
