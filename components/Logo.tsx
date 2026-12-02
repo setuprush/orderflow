@@ -1,28 +1,20 @@
-// orderflow mark — a "split orb". The solid half is resting liquidity on one
-// side of the book; the bars on the other half are a volume profile stepping
-// out from the mid. Drawn on a 32-unit grid so it stays crisp from 16px up.
+import Image from "next/image";
+import markR from "@/assets/brand/mark-r.png";
+import { SITE } from "@/lib/site";
 
-export function LogoMark({ size = 28, className = "" }: { size?: number; className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" width={size} height={size} className={className} aria-hidden>
-      <circle cx="16" cy="16" r="15" fill="var(--accent, #d7f75b)" />
-      <path d="M16 4.5a11.5 11.5 0 0 0 0 23z" fill="var(--on-accent, #0a0b0d)" />
-      <g fill="var(--on-accent, #0a0b0d)">
-        <rect x="18.5" y="9" width="6" height="3.6" rx="1.8" />
-        <rect x="18.5" y="14.2" width="8" height="3.6" rx="1.8" />
-        <rect x="18.5" y="19.4" width="4" height="3.6" rx="1.8" />
-      </g>
-    </svg>
-  );
+// Setup Rush's R: a candle silhouette cut into an angular R, in Rush orange.
+// The wordmark is the R beside "ORDER FLOW" in the display face.
+
+export function LogoMark({ height = 24, className = "" }: { height?: number; className?: string }) {
+  const width = Math.round((height * markR.width) / markR.height);
+  return <Image className={className} src={markR} alt="" width={width} height={height} style={{ height, width: "auto" }} unoptimized priority />;
 }
 
-export function Wordmark({ size = 28 }: { size?: number }) {
+export function Wordmark({ height = 24 }: { height?: number }) {
   return (
     <span className="wordmark">
-      <LogoMark size={size} />
-      <span className="wordmark-text">
-        orderflow<span className="wordmark-dot">.</span>
-      </span>
+      <LogoMark height={height} className="wordmark-mark" />
+      <span className="wordmark-text">Order Flow</span>
     </span>
   );
 }
@@ -35,4 +27,4 @@ export function GitHubIcon({ size = 16 }: { size?: number }) {
   );
 }
 
-export const REPO_URL = "https://github.com/zadescoxp/order-flow-screener";
+export const REPO_URL = SITE.repo;

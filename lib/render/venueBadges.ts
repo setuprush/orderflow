@@ -168,7 +168,7 @@ export function drawVenueBadge(
     ctx.drawImage(glyph, cx - g / 2, cy - g / 2, g, g);
   } else {
     ctx.fillStyle = style.ink;
-    ctx.font = `800 ${Math.round(size * 0.56)}px Geist, ui-sans-serif, system-ui, sans-serif`;
+    ctx.font = `800 ${Math.round(size * 0.56)}px Archivo, ui-sans-serif, system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(style.letter ?? venue.slice(0, 1).toUpperCase(), cx, cy + 0.5);

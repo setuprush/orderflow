@@ -210,8 +210,8 @@ export default function TopBar() {
 
   return (
     <header className="topbar" ref={topbarRef}>
-      <Link className="brand" href="/" aria-label="orderflow home">
-        <Wordmark size={28} />
+      <Link className="brand" href="/" aria-label="Setup Rush Order Flow">
+        <Wordmark height={26} />
       </Link>
 
       <fieldset className="topbar-market" disabled={replaying} title={replaying ? "Exit the replay to change the market" : undefined}>

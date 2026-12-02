@@ -28,7 +28,6 @@ import VenuesPanel from "@/components/VenuesPanel";
 import GlobalTooltip from "@/components/GlobalTooltip";
 import HoverHint from "@/components/HoverHint";
 import StatusBar from "@/components/StatusBar";
-import BugReportDialog from "@/components/BugReportDialog";
 import { Icon } from "@/components/ui/Icons";
 import type { PanelVisibility } from "@/lib/types/market";
 
@@ -100,7 +99,6 @@ function SessionTerminal() {
     <div className="terminal">
       <GlobalTooltip />
       <HoverHint />
-      <BugReportDialog />
       <TopBar />
       <ReplayBar />
       <MarketStatsBar />

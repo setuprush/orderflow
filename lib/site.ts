@@ -10,16 +10,18 @@ function resolveSiteUrl(): string {
 }
 
 export const SITE = {
-  name: "orderflow.",
-  title: "orderflow. — Real-time order flow terminal",
-  shortName: "orderflow",
+  name: "Setup Rush Order Flow",
+  title: "Order Flow · Setup Rush",
+  shortName: "Order Flow",
   description:
-    "Open-source order flow terminal for crypto and FX: live footprint charts, VWAP, CVD, order book, depth, volume z-score and realized volatility.",
+    "Open-source order flow terminal by Setup Rush: live footprint, CVD, order book, liquidations, open interest and 3D surfaces across 10 crypto venues.",
   url: resolveSiteUrl(),
-  repo: "https://github.com/zadescoxp/order-flow-screener",
-  themeColor: "#050506",
-  accent: "#d7f75b",
+  repo: "https://github.com/setuprush/orderflow",
+  home: "https://setuprush.com",
+  themeColor: "#0a0a0b",
+  accent: "#ff5a1f",
   keywords: [
+    "Setup Rush",
     "order flow",
     "footprint chart",
     "volume profile",
@@ -28,7 +30,9 @@ export const SITE = {
     "VWAP",
     "order book",
     "depth of market",
-    "time and sales",
+    "liquidations",
+    "open interest",
+    "funding rate",
     "volume z-score",
     "realized volatility",
     "crypto trading terminal",

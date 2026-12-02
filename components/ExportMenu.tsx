@@ -114,7 +114,7 @@ function ExportItems() {
               if (!root) throw new Error("Workspace not found");
               const s = store.getState();
               const venue = s.selectedVenues.length > 1 ? VENUE_LABEL[s.venue] ?? s.venue : VENUE_LABEL[s.selectedVenues[0]] ?? s.venue;
-              const caption = `orderflow. · ${s.symbol} · ${venue} · ${s.timeframe.toUpperCase()} · ${new Date(s.replay ? s.replay.position : Date.now()).toISOString().slice(0, 19).replace("T", " ")} UTC${s.replay ? " (replay)" : ""}`;
+              const caption = `Setup Rush Order Flow · ${s.symbol} · ${venue} · ${s.timeframe.toUpperCase()} · ${new Date(s.replay ? s.replay.position : Date.now()).toISOString().slice(0, 19).replace("T", " ")} UTC${s.replay ? " (replay)" : ""}`;
               downloadBlob(await workspacePng(root, caption), name("workspace", "png"));
             })
           }

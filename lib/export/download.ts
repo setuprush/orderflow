@@ -43,6 +43,7 @@ export async function workspacePng(root: HTMLElement, caption: string): Promise<
   const ctx = out.getContext("2d")!;
   ctx.scale(dpr, dpr);
   const p = readPalette();
+  const chamfered = document.documentElement.getAttribute("data-theme") === "setup-rush";
   ctx.fillStyle = p.bgBase;
   ctx.fillRect(0, 0, box.width, box.height + captionH);
   ctx.fillStyle = p.text;
@@ -59,7 +60,19 @@ export async function workspacePng(root: HTMLElement, caption: string): Promise<
     ctx.strokeStyle = p.borderMuted;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(x + 0.5, y + 0.5, r.width - 1, r.height - 1, 12);
+    if (chamfered) {
+      // Setup Rush panels cut their top-right and bottom-left corners.
+      const l = x + 0.5, t = y + 0.5, rr = x + r.width - 0.5, b = y + r.height - 0.5, c = 12;
+      ctx.moveTo(l, t);
+      ctx.lineTo(rr - c, t);
+      ctx.lineTo(rr, t + c);
+      ctx.lineTo(rr, b);
+      ctx.lineTo(l + c, b);
+      ctx.lineTo(l, b - c);
+      ctx.closePath();
+    } else {
+      ctx.roundRect(x + 0.5, y + 0.5, r.width - 1, r.height - 1, 12);
+    }
     ctx.fill();
     ctx.stroke();
     const name = panel.getAttribute("aria-label") ?? "";

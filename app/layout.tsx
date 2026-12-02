@@ -3,19 +3,20 @@ import { SITE } from "@/lib/site";
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
 import "./globals.css";
+import "./setup-rush.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: SITE.title,
-    template: `%s · ${SITE.name}`,
+    template: "%s · Setup Rush",
   },
   description: SITE.description,
   applicationName: SITE.shortName,
   keywords: SITE.keywords,
-  authors: [{ name: "zadescoxp", url: "https://github.com/zadescoxp" }],
-  creator: "zadescoxp",
-  publisher: "zadescoxp",
+  authors: [{ name: "Setup Rush", url: SITE.home }],
+  creator: "Setup Rush",
+  publisher: "Setup Rush",
   category: "finance",
   alternates: { canonical: "/" },
   openGraph: {
@@ -58,23 +59,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full">
-      <head>
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    // The Setup Rush theme is the default; lib/theme.ts swaps the attribute
+    // and tokens when another theme is picked.
+    <html lang="en" className="h-full" data-theme="setup-rush" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
         {children}
       </body>

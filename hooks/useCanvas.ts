@@ -33,7 +33,7 @@ let cachedPalette: Palette | null = null;
 
 export function readPalette(): Palette {
   const root = document.documentElement;
-  const theme = root.getAttribute("data-theme") ?? "dark";
+  const theme = root.getAttribute("data-theme") ?? "setup-rush";
   if (cachedPalette && cachedTheme === theme) return cachedPalette;
   const cs = getComputedStyle(root);
   const v = (name: keyof ThemeTokens, fallback: string) => cs.getPropertyValue(name).trim() || fallback;
@@ -73,7 +73,7 @@ export function withAlpha(color: string, alpha: number): string {
 }
 
 export const MONO_FONT = '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
-export const UI_FONT = 'Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
+export const UI_FONT = 'Archivo, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
 
 export function monoFont(size: number, weight = 400): string {
   return `${weight} ${size}px ${MONO_FONT}`;

@@ -31,11 +31,11 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 
-LABEL org.opencontainers.image.title="order-flow-tracker" \
-      org.opencontainers.image.description="Real-time order flow terminal for crypto and FX" \
-      org.opencontainers.image.source="https://github.com/zadescoxp/order-flow-screener" \
+LABEL org.opencontainers.image.title="setuprush-orderflow" \
+      org.opencontainers.image.description="Setup Rush Order Flow: real-time order flow terminal for crypto and FX" \
+      org.opencontainers.image.source="https://github.com/setuprush/orderflow" \
       org.opencontainers.image.licenses="Apache-2.0" \
-      org.opencontainers.image.url="https://github.com/zadescoxp/order-flow-screener"
+      org.opencontainers.image.url="https://github.com/setuprush/orderflow"
 
 RUN apk add --no-cache libc6-compat
 

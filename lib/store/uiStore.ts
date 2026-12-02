@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { applyTheme, type Theme } from "@/lib/theme";
+import { applyTheme, DEFAULT_THEME, type Theme } from "@/lib/theme";
 import type { HeatmapSettings, PanelVisibility, ToolProfile } from "@/lib/types/market";
 import type { SurfaceKind } from "@/lib/engine/surfaces";
 
@@ -112,7 +112,7 @@ export const useUIStore = create<UIStore>()(
     (set) => ({
       toolProfile: "order-flow",
       panels: PROFILE_PANELS["order-flow"],
-      theme: "dark",
+      theme: DEFAULT_THEME,
       heatmap: { tradedVolume: false, restingLiquidity: false },
       footprintMode: "bidask",
       indicators: DEFAULT_INDICATORS,

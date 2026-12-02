@@ -1,0 +1,243 @@
+/* ═══════════════════════════════════════════════════════════════
+   Setup Rush theme (the default)
+
+   Flat and dark like the game: one card fill, hairline edges and chamfered
+   corners (top-right and bottom-left cut), no gradients, glows, blur or drop
+   shadows, no rounded rectangles or pills (circles stay round). Selections
+   are warm white with black text or a raised neutral; orange is kept for the
+   one primary button and keyboard focus. Titles and big numbers use the
+   display face, labels the mono face in capitals.
+
+   Loaded after globals.css and scoped to :root[data-theme="setup-rush"], so
+   upstream's themes keep their own glass material.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root[data-theme="setup-rush"] {
+  --sr-orange: #ff5a1f;
+  --sr-orange-hover: #ff6a33;
+  --sr-orange-edge: #a8360b;
+  --sr-line: #232326;
+  --sr-line-hi: #3a3a40;
+
+  /* Upstream's glass tokens, flattened. */
+  --glass-fill: #18181b;
+  --glass-fill-hover: #1c1c1f;
+  --glass-fill-active: #26262a;
+  --glass-line: #232326;
+  --glass-line-strong: #2e2e32;
+  --glass-edge: transparent;
+  --glass-sheen: transparent;
+  --glass-overlay: #131315;
+  --glass-blur: none;
+  --glass-raised: #26262a;
+  --radius-card: 0px;
+  --radius: 0px;
+  --radius-sm: 0px;
+}
+
+/* ─── One corner language: chamfer ─── */
+:root[data-theme="setup-rush"] body *,
+:root[data-theme="setup-rush"] body *::before,
+:root[data-theme="setup-rush"] body *::after { border-radius: 0 !important; }
+/* Circles stay round: status dots, coin logos, legend dots, colour swatches.
+   Exchange logos are square tiles. */
+:root[data-theme="setup-rush"] :is(.status-dot, .asset-logo:not(.venue-logo, .venue-monogram), .swatch, .spinner, .lg:not(.lg-depth, .lg-abs, .lg-ice, .lg-prior, .lg-stack-buy, .lg-stack-sell)) { border-radius: 50% !important; }
+:root[data-theme="setup-rush"] ::-webkit-scrollbar-thumb { border-radius: 0; }
+
+/* Plates with a hairline edge drawn as a border plus two diagonal hairlines
+   painted into the cut corners. The background stays put while content
+   scrolls, so this also works on scrolling menus. */
+:root[data-theme="setup-rush"] :is(
+  .ui-button, .ui-select, .segmented, .menu-popover, .picker-popover, .picker-search,
+  .tooltip, .hover-hint, .studies-bar, .studies-collapse, .replay-bar, .alert-toast,
+  .grid-edit-bar, .surfaces-rail, .ladder-spread, .surface-banner, .surface-status,
+  .surface-tooltip, .surface-info-pop, .layout-preset
+) {
+  --ch: 6px;
+  --plate-line: var(--glass-line);
+  clip-path: polygon(0 0, calc(100% - var(--ch)) 0, 100% var(--ch), 100% 100%, var(--ch) 100%, 0 calc(100% - var(--ch)));
+  border-color: var(--plate-line);
+  background-image:
+    linear-gradient(to bottom left, transparent 50%, var(--plate-line) 50%, var(--plate-line) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to top right, transparent 50%, var(--plate-line) 50%, var(--plate-line) calc(50% + 1px), transparent calc(50% + 1px));
+  background-size: var(--ch) var(--ch), var(--ch) var(--ch);
+  background-position: right top, left bottom;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-theme="setup-rush"] :is(.menu-popover, .picker-popover, .studies-bar, .replay-bar, .alert-toast, .grid-edit-bar, .surfaces-rail) { --ch: 12px; }
+:root[data-theme="setup-rush"] :is(.tooltip, .surface-info-pop, .surface-tooltip) { --ch: 8px; }
+:root[data-theme="setup-rush"] :is(.hover-hint, .studies-collapse) { --ch: 4px; }
+:root[data-theme="setup-rush"] :is(.menu-popover, .picker-popover, .tooltip, .hover-hint, .surface-tooltip, .surface-info-pop) { --plate-line: var(--glass-line-strong); }
+
+/* Panels hold canvases that draw to their edges, so their hairline is an
+   overlay ring on top: the outer chamfer minus a 1px-inset one. The inner cut
+   is 0.414px shallower than the outer, which keeps the diagonal 1px wide. */
+:root[data-theme="setup-rush"] :is(.panel, .hero) {
+  --ch: 12px;
+  border-width: 0;
+  background: var(--bg-panel);
+  box-shadow: none;
+  clip-path: polygon(0 0, calc(100% - var(--ch)) 0, 100% var(--ch), 100% 100%, var(--ch) 100%, 0 calc(100% - var(--ch)));
+}
+:root[data-theme="setup-rush"] :is(.panel, .hero)::before {
+  inset: 0;
+  z-index: 3;
+  padding: 0;
+  background: var(--sr-line);
+  -webkit-mask: none;
+  mask: none;
+  clip-path: polygon(evenodd,
+    0 0, calc(100% - var(--ch)) 0, 100% var(--ch), 100% 100%, var(--ch) 100%, 0 calc(100% - var(--ch)), 0 0,
+    1px 1px, 1px calc(100% - var(--ch) - 0.414px), calc(var(--ch) + 0.414px) calc(100% - 1px),
+    calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) calc(var(--ch) + 0.414px), calc(100% - var(--ch) - 0.414px) 1px, 1px 1px);
+}
+
+/* ─── Flat ground and surfaces ─── */
+:root[data-theme="setup-rush"] .terminal { background: var(--bg-base); }
+:root[data-theme="setup-rush"] :is(.replay-bar, .studies-bar) { background-color: var(--bg-panel); }
+:root[data-theme="setup-rush"] .alert-toast { background-color: var(--glass-overlay); }
+:root[data-theme="setup-rush"] :is(.picker-group, .grid-edit-overlay) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-theme="setup-rush"] .picker-group { background: var(--glass-overlay); }
+:root[data-theme="setup-rush"] :is(.react-grid-item.resizing, .react-grid-item.react-draggable-dragging) { box-shadow: none; }
+:root[data-theme="setup-rush"] .status-dot.live { box-shadow: none; }
+:root[data-theme="setup-rush"] .segmented { background-color: var(--glass-fill); padding: 2px; }
+
+/* ─── Controls ─── */
+:root[data-theme="setup-rush"] :is(.ui-button, .ui-select, .segmented button) {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+:root[data-theme="setup-rush"] .ui-button:hover,
+:root[data-theme="setup-rush"] .ui-select:hover,
+:root[data-theme="setup-rush"] .ui-button.is-active { --plate-line: var(--glass-line-strong); }
+:root[data-theme="setup-rush"] .ui-button:active { transform: none; }
+/* Chips are bare until they are on. */
+:root[data-theme="setup-rush"] .ui-button.chip { --plate-line: transparent; }
+:root[data-theme="setup-rush"] .ui-button.chip.is-active { --plate-line: var(--glass-line-strong); }
+:root[data-theme="setup-rush"] .ui-select {
+  background-image:
+    linear-gradient(to bottom left, transparent 50%, var(--plate-line) 50%, var(--plate-line) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to top right, transparent 50%, var(--plate-line) 50%, var(--plate-line) calc(50% + 1px), transparent calc(50% + 1px)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.5L8 10l3.5-3.5' fill='none' stroke='%2397979c' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-size: var(--ch) var(--ch), var(--ch) var(--ch), 13px;
+  background-position: right top, left bottom, right 10px center;
+  background-repeat: no-repeat;
+}
+
+/* Keycaps: a solid face with a hard 3px edge that the press travels into.
+   The screen's one orange action is Contribute; any other primary button
+   (Done, Switch to perpetuals…) is the warm-white keycap. */
+:root[data-theme="setup-rush"] .ui-button.is-primary {
+  --key-face: var(--text-primary);
+  --key-face-hover: #ffffff;
+  --key-edge: #8f8d86;
+  background-color: var(--key-face);
+  background-image: none;
+  border-color: transparent;
+  color: #0a0a0b;
+  box-shadow: inset 0 -3px 0 var(--key-edge);
+  padding-bottom: 3px;
+  font-weight: 700;
+  transition: background-color 0.15s, box-shadow 0.08s ease-out, padding 0.08s ease-out;
+}
+:root[data-theme="setup-rush"] .ui-button.contribute-button.is-primary {
+  --key-face: var(--sr-orange);
+  --key-face-hover: var(--sr-orange-hover);
+  --key-edge: var(--sr-orange-edge);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+:root[data-theme="setup-rush"] .ui-button.is-primary:hover { background-color: var(--key-face-hover); color: #0a0a0b; }
+:root[data-theme="setup-rush"] .ui-button.is-primary:active { box-shadow: none; padding-top: 3px; padding-bottom: 0; }
+:root[data-theme="setup-rush"] .ui-button.is-primary:disabled { opacity: 0.45; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="setup-rush"] .ui-button.is-primary { transition: none; }
+}
+
+/* Segmented: a hairline track; the chosen segment is solid warm white. */
+:root[data-theme="setup-rush"] .segmented button {
+  clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+  color: var(--text-secondary);
+}
+:root[data-theme="setup-rush"] .segmented button.is-active,
+:root[data-theme="setup-rush"] .segmented-accent button.is-active {
+  background: var(--text-primary);
+  border-color: transparent;
+  color: var(--bg-base);
+  box-shadow: none;
+  font-weight: 700;
+}
+:root[data-theme="setup-rush"] .segmented button.is-disabled { color: var(--text-muted); }
+
+/* Toggles in menus: a square plate that fills white when on. */
+:root[data-theme="setup-rush"] .menu-check { background: var(--bg-active); box-shadow: none; }
+:root[data-theme="setup-rush"] .menu-check::after { background: var(--text-secondary); }
+:root[data-theme="setup-rush"] .menu-item input:checked + .menu-check { background: var(--text-primary); }
+:root[data-theme="setup-rush"] .menu-item input:checked + .menu-check::after { background: var(--bg-base); }
+
+/* Keyboard focus: an orange line inside the box (a chamfer would cut one outside it). */
+:root[data-theme="setup-rush"] :focus-visible { outline: 2px solid var(--sr-orange); outline-offset: -2px; }
+:root[data-theme="setup-rush"] .ui-button.is-primary:focus-visible { outline-color: var(--text-primary); }
+:root[data-theme="setup-rush"] .menu-item input:focus-visible + .menu-check { outline-color: var(--sr-orange); }
+
+/* ─── Type: display face for titles and big numbers, mono capitals for labels ─── */
+:root[data-theme="setup-rush"] .panel-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+:root[data-theme="setup-rush"] .panel-value { text-transform: none; letter-spacing: 0; }
+:root[data-theme="setup-rush"] .hero-id strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+:root[data-theme="setup-rush"] .hero-price-value {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+@media (max-height: 940px) and (min-width: 901px) {
+  :root[data-theme="setup-rush"] .hero-price-value { font-size: 29px; }
+}
+:root[data-theme="setup-rush"] :is(.stat-label, .menu-section-title, .picker-group, .ladder-head, .tape-head, .venues-head, .studies-bar strong, .surface-badge) {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+:root[data-theme="setup-rush"] .studies-bar strong { color: var(--text-primary); }
+
+/* Icons are bare: grey, no tile behind them. */
+:root[data-theme="setup-rush"] .panel-icon {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+/* No tinted pills: direction is carried by the sign and the colour of the text. */
+:root[data-theme="setup-rush"] .change-pill { height: auto; padding: 0; background: none; box-shadow: none; font-size: 13px; }
+:root[data-theme="setup-rush"] :is(.surface-badge, .surface-badge.is-model) { padding: 0; background: none; }
+:root[data-theme="setup-rush"] .alert-glyph { background: none; box-shadow: none; }
+:root[data-theme="setup-rush"] .venue-logo { box-shadow: none; }

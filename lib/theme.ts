@@ -2,7 +2,7 @@
 // Applied directly via style.setProperty on document.documentElement so canvas
 // renderers and CSS read the same values without cascade surprises.
 
-export type Theme = "dark" | "light" | "forest" | "futuristic" | "dark-dull" | "light-dull";
+export type Theme = "setup-rush" | "dark" | "light" | "forest" | "futuristic" | "dark-dull" | "light-dull";
 
 export interface ThemeTokens {
   "--bg-base": string;
@@ -38,6 +38,41 @@ export interface ThemeTokens {
 }
 
 const THEMES: Record<Theme, ThemeTokens> = {
+  // Setup Rush: the game's near-black, warm-white type and one orange action.
+  // Buys are warm white (bull), sells red (bear). The orange itself is not a
+  // token here: it is kept for the primary button (app/globals.css).
+  "setup-rush": {
+    "--bg-base": "#0a0a0b",
+    "--bg-surface": "#0d0d0f",
+    "--bg-panel": "#131315",
+    "--bg-panel-alt": "#18181b",
+    "--bg-hover": "#1c1c1f",
+    "--bg-active": "#26262a",
+    "--border": "#232326",
+    "--border-muted": "#1a1a1d",
+    "--text-primary": "#f4f3ef",
+    "--text-secondary": "#97979c",
+    "--text-muted": "#6e6e73",
+    "--text-accent": "#f4f3ef",
+    "--buy": "#f4f3ef",
+    "--buy-dim": "#9a9995",
+    "--buy-bg": "rgba(244,243,239,0.08)",
+    "--buy-border": "rgba(244,243,239,0.28)",
+    "--sell": "#ff4b3e",
+    "--sell-dim": "#a8322a",
+    "--sell-bg": "rgba(255,75,62,0.10)",
+    "--sell-border": "rgba(255,75,62,0.32)",
+    "--neutral": "#6e6e73",
+    "--highlight": "#f4f3ef",
+    "--highlight-dim": "rgba(244,243,239,0.10)",
+    "--poc": "#8ab4f8",
+    "--vwap": "#b4a2ff",
+    "--warn": "#e9b949",
+    "--grid": "rgba(244,243,239,0.04)",
+    "--shadow": "rgba(0,0,0,0.6)",
+    "--accent": "#f4f3ef",
+    "--on-accent": "#0a0a0b",
+  },
   // Obsidian: near-monochrome glass. Colour is reserved for meaning —
   // buy / sell, and two quiet reference hues for POC and VWAP.
   dark: {
@@ -234,7 +269,10 @@ const THEMES: Record<Theme, ThemeTokens> = {
   },
 };
 
+export const DEFAULT_THEME: Theme = "setup-rush";
+
 export const THEME_OPTIONS: { value: Theme; label: string }[] = [
+  { value: "setup-rush", label: "Setup Rush" },
   { value: "dark", label: "Obsidian" },
   { value: "light", label: "Daylight" },
   { value: "forest", label: "Forest" },
@@ -248,7 +286,7 @@ export function isLightTheme(theme: Theme): boolean {
 }
 
 export function applyTheme(theme: Theme): void {
-  const tokens = THEMES[theme] ?? THEMES.dark;
+  const tokens = THEMES[theme] ?? THEMES[DEFAULT_THEME];
   const root = document.documentElement;
   for (const [prop, value] of Object.entries(tokens)) {
     root.style.setProperty(prop, value);

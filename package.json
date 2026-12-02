@@ -1,5 +1,5 @@
 {
-  "name": "order-flow-tracker",
+  "name": "setuprush-orderflow",
   "version": "2.6.0",
   "private": true,
   "scripts": {

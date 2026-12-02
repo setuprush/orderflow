@@ -1,35 +1,42 @@
 @import "tailwindcss";
 
+/* Setup Rush typefaces, self-hosted (SIL OFL 1.1; licences in assets/fonts).
+   Archivo for text, Big Shoulders Display for titles and big numbers, Geist
+   Mono for labels and aligned numbers. Latin subsets; other scripts fall back. */
+@font-face { font-family: "Archivo"; src: url("../assets/fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Big Shoulders Display"; src: url("../assets/fonts/BigShouldersDisplay-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
 /* ───────────────────────────────────────────────────────────────
    Design tokens. Theme values are applied at runtime by lib/theme.ts;
-   these defaults match "Obsidian" so the first paint is stable.
+   these defaults match "Setup Rush" so the first paint is stable.
    ─────────────────────────────────────────────────────────────── */
 :root {
-  --bg-base: #050506;
-  --bg-surface: #0a0a0b;
-  --bg-panel: #0c0c0e;
-  --bg-panel-alt: #141416;
-  --bg-hover: #1a1a1d;
-  --bg-active: #232326;
-  --border: #252528;
-  --border-muted: #19191b;
-  --text-primary: #f5f5f7;
-  --text-secondary: #a1a1a6;
-  --text-muted: #636366;
-  --text-accent: #ffffff;
-  --buy: #3ecf8e;
-  --buy-bg: rgba(62, 207, 142, 0.1);
-  --sell: #f4566b;
-  --sell-bg: rgba(244, 86, 107, 0.1);
-  --neutral: #636366;
-  --highlight: #f5f5f7;
-  --highlight-dim: rgba(255, 255, 255, 0.1);
-  --poc: #e6d3a3;
-  --vwap: #9aa6ff;
-  --warn: #f5a524;
-  --grid: rgba(255, 255, 255, 0.035);
+  --bg-base: #0a0a0b;
+  --bg-surface: #0d0d0f;
+  --bg-panel: #131315;
+  --bg-panel-alt: #18181b;
+  --bg-hover: #1c1c1f;
+  --bg-active: #26262a;
+  --border: #232326;
+  --border-muted: #1a1a1d;
+  --text-primary: #f4f3ef;
+  --text-secondary: #97979c;
+  --text-muted: #6e6e73;
+  --text-accent: #f4f3ef;
+  --buy: #f4f3ef;
+  --buy-bg: rgba(244, 243, 239, 0.08);
+  --sell: #ff4b3e;
+  --sell-bg: rgba(255, 75, 62, 0.1);
+  --neutral: #6e6e73;
+  --highlight: #f4f3ef;
+  --highlight-dim: rgba(244, 243, 239, 0.1);
+  --poc: #8ab4f8;
+  --vwap: #b4a2ff;
+  --warn: #e9b949;
+  --grid: rgba(244, 243, 239, 0.04);
   --shadow: rgba(0, 0, 0, 0.6);
-  --accent: #f5f5f7;
+  --accent: #f4f3ef;
   --on-accent: #0a0a0b;
 
   /* Glass material: hairline borders, a lit top edge and a soft sheen.
@@ -45,8 +52,9 @@
   --glass-blur: blur(22px) saturate(170%);
   --glass-raised: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.06));
 
-  --font-ui: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ui: Archivo, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Big Shoulders Display", Archivo, ui-sans-serif, sans-serif;
   --radius-card: 14px;
   --radius: 10px;
   --radius-sm: 7px;
@@ -125,11 +133,10 @@ button, select, input { font: inherit; color: inherit; }
 }
 
 .brand { display: flex; align-items: center; padding-right: 8px; color: inherit; text-decoration: none; }
-.wordmark { display: inline-flex; align-items: center; gap: 9px; }
-.wordmark svg { flex: none; transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
-.brand:hover .wordmark svg { transform: rotate(180deg); }
-.wordmark-text { font-size: 16px; font-weight: 600; letter-spacing: -0.04em; color: var(--text-primary); }
-.wordmark-dot { color: var(--text-muted); }
+/* The Setup Rush R beside "ORDER FLOW" in the display face; never wraps. */
+.wordmark { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.wordmark-mark { display: block; flex: none; width: auto; }
+.wordmark-text { font-family: var(--font-display); font-size: 23px; font-weight: 800; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text-primary); }
 
 .topbar-group { display: flex; align-items: center; gap: 6px; }
 .topbar-spacer { flex: 1; }
@@ -524,8 +531,10 @@ button, select, input { font: inherit; color: inherit; }
 .liq-tag { display: inline-block; margin-right: 5px; padding: 0 4px; border-radius: 4px; background: var(--warn); color: var(--on-accent); font-size: 9px; font-weight: 700; line-height: 14px; }
 .tape-venue { color: var(--text-muted); font-size: 10.5px; }
 .tick-arrow { display: inline-block; width: 9px; margin-left: 3px; font-style: normal; font-size: 8px; color: var(--text-muted); }
-.tick-arrow.up::before { content: "▲"; color: var(--buy); }
-.tick-arrow.down::before { content: "▼"; color: var(--sell); }
+/* Direction marks are drawn triangles, not glyphs. */
+.tick-arrow.up::before, .tick-arrow.down::before { content: ""; display: inline-block; vertical-align: 1px; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; }
+.tick-arrow.up::before { border-bottom: 5px solid var(--buy); }
+.tick-arrow.down::before { border-top: 5px solid var(--sell); }
 
 /* ─── Status bar ─── */
 .statusbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 28px; padding: 0 4px 4px; color: var(--text-muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; flex-shrink: 0; }
@@ -569,17 +578,6 @@ button, select, input { font: inherit; color: inherit; }
 body.is-resizing, .is-resizing * { user-select: none !important; cursor: col-resize !important; }
 body.is-resizing-row, .is-resizing-row * { cursor: row-resize !important; }
 
-/* ─── Bug report dialog ─── */
-.bug-dialog-backdrop { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px; background: rgba(4, 5, 7, 0.7); backdrop-filter: blur(6px); }
-.bug-dialog { display: flex; gap: 16px; width: min(460px, 100%); padding: 24px; border: 1px solid var(--glass-line-strong); border-radius: 20px; background: var(--glass-overlay); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: inset 0 1px 0 var(--glass-edge), 0 30px 90px var(--shadow); }
-.bug-dialog-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 12px; color: var(--on-accent); background: var(--accent); font-weight: 800; font-size: 18px; }
-.bug-dialog-copy h2 { margin: 4px 0 7px; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-primary); }
-.bug-dialog-copy p { color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
-.bug-dialog-actions { display: flex; gap: 8px; margin-top: 18px; }
-.bug-dialog-actions a { text-decoration: none; }
-.bug-dialog-actions .is-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
-.bug-dialog-later { margin-top: 8px; border-color: transparent; background: transparent; padding-left: 0; color: var(--text-muted); }
-.ui-eyebrow { color: var(--text-muted); font-size: 11.5px; font-weight: 500; }
 
 /* ─── Responsive ─── */
 .hide-compact { display: inline; }
