@@ -21,7 +21,7 @@ const C = {
   line: "#232326",
 };
 
-const FEATURES = ["Footprint", "CVD", "Book", "Liquidations", "Open interest", "3D surfaces"];
+const FEATURES = ["Footprint", "CVD", "Liquidations", "Open interest", "3D surfaces"];
 
 // Fonts and the mark don't depend on the request: load once at module scope so
 // the image is prerendered at build time.
@@ -83,15 +83,16 @@ export async function renderShareImage() {
           <span
             style={{
               fontFamily: "Big Shoulders Display",
-              fontSize: 230,
+              fontSize: 176,
               lineHeight: 0.84,
               letterSpacing: 2,
               textTransform: "uppercase",
+              whiteSpace: "nowrap",
             }}
           >
             Order Flow
           </span>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
+          <div style={{ display: "flex", gap: 14, whiteSpace: "nowrap" }}>
             {FEATURES.map((label, i) => (
               <span
                 key={label}
@@ -100,13 +101,13 @@ export async function renderShareImage() {
                   alignItems: "center",
                   gap: 14,
                   fontFamily: "Geist Mono",
-                  fontSize: 24,
-                  letterSpacing: 2,
+                  fontSize: 20,
+                  letterSpacing: 1.5,
                   color: C.muted,
                   textTransform: "uppercase",
                 }}
               >
-                {i > 0 && <span style={{ width: 6, height: 6, background: C.line }} />}
+                {i > 0 && <span style={{ width: 6, height: 6, background: "#3a3a40" }} />}
                 {label}
               </span>
             ))}

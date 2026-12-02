@@ -645,7 +645,7 @@ body.is-resizing-row, .is-resizing-row * { cursor: row-resize !important; }
   .topbar-group { flex-wrap: wrap; min-width: 0; max-width: 100%; }
   .panel-header { flex-wrap: wrap; row-gap: 8px; }
   .panel-heading { flex: 1 0 100%; }
-  .panel-actions { flex-wrap: wrap; }
+  .panel-actions { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
   .workspace { flex-direction: column; }
   .workspace-main, .sidebar { min-width: 0; width: 100%; }
   .chart-area { min-height: 500px; }
@@ -660,6 +660,11 @@ body.is-resizing-row, .is-resizing-row * { cursor: row-resize !important; }
   .hero-stats .stat { padding: 0; border-left: 0; }
   .hero-stats .stat-p2, .hero-stats .stat-p3 { display: flex; }
   .statusbar { height: auto; flex-wrap: wrap; padding: 6px 4px 10px; }
+  /* Pickers open from the left edge of their group (the page gutter), so the
+     venue list stays on a phone screen instead of running off the right. */
+  .topbar-group:has(> .picker) { position: relative; }
+  .topbar-group > .picker { position: static; }
+  .topbar-group > .picker .picker-popover { left: 0; right: auto; max-width: calc(100vw - 32px); }
 }
 
 /* ─── Top bar tools: alerts, record / replay, export ─── */

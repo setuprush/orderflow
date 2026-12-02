@@ -111,9 +111,18 @@
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+/* Mono capitals run wider than upstream's sans: tighter segments keep the
+   controls on one row under the wordmark at 1440. */
+:root[data-theme="setup-rush"] .segmented button { padding: 0 8px; }
+:root[data-theme="setup-rush"] .segmented-xs button { padding: 0 6px; letter-spacing: 0.02em; }
+:root[data-theme="setup-rush"] .hero-stats .stat { padding-left: 12px; padding-right: 12px; }
+/* When the bar splits into two rows the wordmark's row has room, so
+   Contribute keeps its label there. */
+:root[data-theme="setup-rush"] .topbar[data-density="3"] .contribute-label { display: inline; }
+:root[data-theme="setup-rush"] .topbar[data-density="3"] .contribute-button { padding: 0 12px 3px; }
 :root[data-theme="setup-rush"] .ui-button:hover,
 :root[data-theme="setup-rush"] .ui-select:hover,
 :root[data-theme="setup-rush"] .ui-button.is-active { --plate-line: var(--glass-line-strong); }
