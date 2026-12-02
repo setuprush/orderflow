@@ -1,0 +1,38 @@
+Setup Rush Order Flow
+Copyright 2026 Setup Rush
+
+This product is a fork of "Order Flow Tracker" by zadescoxp
+(https://github.com/zadescoxp/order-flow-screener), which is licensed under
+the Apache License, Version 2.0. Portions Copyright 2026 zadescoxp and
+contributors. The fork is licensed under the same Apache License, Version 2.0
+(see LICENSE).
+
+Modified by Setup Rush, starting 1 December 2026:
+
+- Identity: the product name, wordmark, logo, app icons, share images, web
+  manifest and site metadata are Setup Rush's. Upstream's logo, wordmark,
+  demo GIFs, Google Analytics tag and bug-report links were removed.
+- Look: a "Setup Rush" theme, now the default, with Setup Rush's colours,
+  chamfered panels and menus, flat surfaces and the Archivo, Big Shoulders
+  Display and Geist Mono typefaces. Upstream's themes remain available.
+- Copy: the first-visit bug-report dialog was removed; a few labels were
+  shortened.
+- Documentation: the README was rewritten for Setup Rush with new
+  screenshots, and this NOTICE was added.
+
+The market-data adapters, order-flow engine, analytics, charts, recording and
+replay, export and 3D surfaces are upstream's work.
+
+Third-party material in this repository:
+
+- Coin and exchange logos in public/coins and public/venues come from
+  web3icons (@web3icons/core), MIT License.
+- Fonts in assets/fonts: Archivo, Big Shoulders Display, Geist and Geist
+  Mono, each under the SIL Open Font License 1.1. Each licence text sits
+  beside its font files.
+- Crypto market data is read through Siebly's open-source exchange SDKs
+  (https://github.com/sieblyio), installed as npm dependencies under the MIT
+  License.
+
+The Setup Rush name and logo are trademarks of Setup Rush. The Apache License
+does not grant permission to use them (section 6 of LICENSE).
