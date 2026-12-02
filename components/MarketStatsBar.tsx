@@ -83,7 +83,7 @@ export default function MarketStatsBar() {
         </div>
         <span className={`hero-price-value ${change >= 0 ? "is-up" : "is-down"}`}>{px(last || undefined)}</span>
         <span className={`change-pill ${change >= 0 ? "up" : "down"}`}>
-          {change >= 0 ? "▲" : "▼"} {formatPercent(Math.abs(changePct), 2, false)}
+          {change >= 0 ? "+" : "−"}{formatPercent(Math.abs(changePct), 2, false)}
         </span>
       </div>
       <div className="hero-stats">

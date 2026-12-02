@@ -81,7 +81,7 @@ export default function LayoutMenu() {
             </MenuSection>
 
             <MenuSection title={`Saved layouts · ${saved.length}/${MAX_SAVED_LAYOUTS}`}>
-              {saved.length === 0 && <div className="layout-empty">Save the current grid to switch back to it later.</div>}
+              {saved.length === 0 && <div className="layout-empty">No saved layouts</div>}
               {saved.map((entry) => (
                 <div key={entry.id} className={`layout-saved ${entry.id === activeId ? "is-active" : ""}`}>
                   <button type="button" className="layout-saved-load" onClick={() => load(entry.id)}>
@@ -121,7 +121,7 @@ export default function LayoutMenu() {
               <button type="submit" className="ui-button chip">Save as</button>
             </form>
             {error && <div className="layout-error">{error}</div>}
-            <div className="layout-footnote">Layouts are stored in this browser. Your current grid is kept automatically.</div>
+            <div className="layout-footnote">Saved in this browser</div>
           </>
         )}
       </div>

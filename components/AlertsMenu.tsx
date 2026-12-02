@@ -13,12 +13,12 @@ const RULES: { id: AlertRuleId; label: string; hint: string; perpOnly?: boolean 
   { id: "vwapCross", label: "VWAP cross", hint: "Price crosses the session VWAP" },
   { id: "valueAreaCross", label: "Value area edge", hint: "Price crosses VAH or VAL" },
   { id: "volumeZ", label: "Volume spike", hint: "5-second volume z-score above threshold" },
-  { id: "stackedImbalance", label: "Stacked imbalance", hint: "New stack in the live candle (Indicators ratio)" },
+  { id: "stackedImbalance", label: "Stacked imbalance", hint: "New stack in the live candle" },
   { id: "blockPrint", label: "Block print", hint: "A print far above the average print" },
   { id: "cvdDivergence", label: "CVD divergence", hint: "1-minute CVD and price move apart" },
   { id: "liquidation", label: "Large liquidation", hint: "A forced close above a notional size", perpOnly: true },
   { id: "absorption", label: "Absorption", hint: "Heavy aggressive volume at a price that held" },
-  { id: "iceberg", label: "Iceberg", hint: "A level that kept refilling after trading through its size" },
+  { id: "iceberg", label: "Iceberg", hint: "Refilling level traded through" },
 ];
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -127,17 +127,17 @@ function AlertsMenuBody() {
           label="Browser notifications"
           hint={
             permission === "denied"
-              ? "Blocked — allow notifications for this site in the browser"
+              ? "Blocked by the browser"
               : permission === "unsupported"
                 ? "Not supported in this browser"
-                : "When the terminal isn't focused; keeps the feed running in a hidden tab"
+                : "When unfocused · keeps the feed live"
           }
         />
       </MenuSection>
 
       <MenuSection title="Recent">
         {log.length === 0 ? (
-          <div className="menu-empty">No alerts yet.</div>
+          <div className="menu-empty">No alerts</div>
         ) : (
           <div className="alert-log">
             {log.slice(0, 12).map((a) => (

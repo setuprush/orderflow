@@ -677,18 +677,35 @@ export default function FootprintChart() {
         ctx.font = monoFont(9, 700);
         ctx.textAlign = "center";
         items.slice(0, 5).forEach(([price, color, label], i) => {
-          const text = `${top ? "▲" : "▼"} ${label} ${formatPriceValue(price, decimals)}`;
-          const w = ctx.measureText(text).width + 12;
+          const text = `${label} ${formatPriceValue(price, decimals)}`;
+          // A drawn triangle (not a glyph) points to where the level sits.
+          const mark = 6;
+          const w = ctx.measureText(text).width + 12 + mark + 4;
+          const x = plotR - w - 4;
           const y = top ? plotT + 6 + i * 17 : plotB - 20 - i * 17;
           ctx.fillStyle = withAlpha(p.bgPanel, 0.85);
           ctx.beginPath();
-          ctx.roundRect(plotR - w - 4, y, w, 15, 4);
+          ctx.roundRect(x, y, w, 15, 4);
           ctx.fill();
           ctx.strokeStyle = color;
           ctx.lineWidth = 1;
           ctx.stroke();
           ctx.fillStyle = p.textSecondary;
-          ctx.fillText(text, plotR - w / 2 - 4, y + 8);
+          const mx = x + 6;
+          const my = y + 7.5;
+          ctx.beginPath();
+          if (top) {
+            ctx.moveTo(mx, my + 2.5);
+            ctx.lineTo(mx + mark, my + 2.5);
+            ctx.lineTo(mx + mark / 2, my - 2.5);
+          } else {
+            ctx.moveTo(mx, my - 2.5);
+            ctx.lineTo(mx + mark, my - 2.5);
+            ctx.lineTo(mx + mark / 2, my + 2.5);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillText(text, x + 6 + mark + 4 + (w - 12 - mark - 4) / 2, y + 8);
         });
       };
       edge(above, true);
@@ -1032,7 +1049,7 @@ export default function FootprintChart() {
           {ind.liquidations && marketType === "perpetual" && (
             <span><i className="lg lg-liq" style={{ background: "var(--sell)" }} /><i className="lg lg-liq" style={{ background: "var(--buy)" }} />Liquidations long / short</span>
           )}
-          <span className="legend-hint">Drag to pan · Drag price or time axis to scale · ⌘/Ctrl / Alt+wheel zoom · Double-click to reset</span>
+          <span className="legend-hint" title="Drag the plot to pan, drag the price or time axis to scale, ⌘/Ctrl or Alt + wheel to zoom, double-click to reset">Drag: pan · Axis: scale · Double-click: reset</span>
         </div>
       }
     >
@@ -1051,7 +1068,6 @@ export default function FootprintChart() {
           <div className="canvas-overlay">
             <div className="spinner" />
             <strong>Waiting for trades</strong>
-            <span>Building the footprint from the live stream…</span>
           </div>
         )}
       </div>

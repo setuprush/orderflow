@@ -55,7 +55,7 @@ export default function VenuesPanel() {
       }
     >
       {selected.length < 2 ? (
-        <div className="empty-state">Choose All perps or All spot to compare venues.</div>
+        <div className="empty-state">All perps or All spot only</div>
       ) : summary.stats.length === 0 ? (
         <div className="empty-state">Waiting for trades…</div>
       ) : (

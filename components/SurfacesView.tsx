@@ -90,7 +90,7 @@ export const SURFACES: SurfaceMeta[] = [
     title: "OI / volume profile",
     y: "Price bins",
     z: "Net Δ OI / volume",
-    use: "Institutional accumulation vs. distribution",
+    use: "Accumulation vs. distribution",
     source: "Live",
     note: "Each second's change in open interest is placed at the prices that traded in that second, in proportion to their volume. Cumulative mode builds the profile across the window. A ridge of rising OI that holds at a level is positioning; one that falls away is unwinding.",
   },
@@ -128,8 +128,8 @@ interface Built {
 }
 
 function surfaceAvailability(kind: SurfaceKind, marketType: string): string | null {
-  if (marketType === "forex") return "FX feeds carry quotes only, with no order book, open interest or funding. Pick a crypto market.";
-  if ((kind === "liquidation" || kind === "funding") && marketType !== "perpetual") return "This surface needs a perpetual market (open interest and funding).";
+  if (marketType === "forex") return "Crypto markets only";
+  if ((kind === "liquidation" || kind === "funding") && marketType !== "perpetual") return "Perpetual markets only";
   return null;
 }
 
@@ -298,7 +298,7 @@ export default function SurfacesView() {
             </button>
           );
         })}
-        <p className="surfaces-help">Drag to orbit · scroll to zoom · double-click to reset · hover for values</p>
+        <p className="surfaces-help">Drag: orbit · Scroll: zoom · Double-click: reset</p>
       </nav>
 
       <Panel
@@ -708,7 +708,7 @@ function SurfaceCanvas({
     infoRef.current = info;
     renderer.setMesh(mesh);
     const seconds = Math.max(0, built.frame.cols - built.frame.firstCol);
-    setStatus(seconds < 2 ? "Building the surface. It fills in as each second of data arrives." : null);
+    setStatus(seconds < 2 ? "Building surface" : null);
     onFrameRef.current(built);
     requestDraw();
   }, [requestDraw]);
@@ -801,7 +801,7 @@ function SurfaceCanvas({
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
 
   if (unsupported) {
-    return <div className="surface-empty"><p>3D surfaces need WebGL2, which this browser or GPU doesn&apos;t provide.</p></div>;
+    return <div className="surface-empty"><p>WebGL2 unavailable</p></div>;
   }
 
   return (

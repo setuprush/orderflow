@@ -131,23 +131,23 @@ export default function IndicatorsMenu() {
               ariaLabel="Minimum big print size versus the average print"
             />
           </Row>
-          {toggle("liquidations", "Liquidations", "Forced closes, ringed, sized by notional (perps)")}
-          {toggle("venueBadges", "Venue logos", "Show which exchange each bubble came from (multi-venue)")}
+          {toggle("liquidations", "Liquidations", "Forced closes by notional")}
+          {toggle("venueBadges", "Venue logos", "Exchange on each bubble")}
         </MenuSection>
 
         <MenuSection title="Microstructure">
           {toggle("absorption", "Absorption", "Heavy aggressive volume at a price that held")}
-          {toggle("icebergs", "Icebergs", "A level that kept refilling after trading through its size")}
+          {toggle("icebergs", "Icebergs", "Refilling level traded through")}
         </MenuSection>
 
         <MenuSection title="Prior sessions">
-          {toggle("priorDay", "Previous day levels", "Yesterday's POC, VAH, VAL and VWAP (UTC day)")}
-          {toggle("nakedPocs", "Naked POCs", "Earlier days' POCs that price has not traded back to")}
+          {toggle("priorDay", "Previous day levels", "Yesterday's POC, VAH, VAL, VWAP")}
+          {toggle("nakedPocs", "Naked POCs", "Untested earlier POCs")}
         </MenuSection>
 
         <div className="menu-footer">
           <button type="button" className="ui-button chip" onClick={reset} disabled={!changed}>
-            Reset to defaults
+            Reset
           </button>
         </div>
       </div>

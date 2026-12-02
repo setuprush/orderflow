@@ -64,7 +64,7 @@ export default function LiquidationsPanel() {
       const plotT = 8;
       const plotB = H - STUDY_TIME_H;
       if (!feedVenues.length) {
-        drawEmpty(ctx, W, H, "No public liquidation feed for the selected venue", p);
+        drawEmpty(ctx, W, H, "No liquidation feed", p);
         visibleRef.current = { buckets: [], slot: 0, plotR };
         return;
       }

@@ -170,7 +170,7 @@ function EditBar() {
   return (
     <div className="grid-edit-bar" role="toolbar" aria-label="Layout editing">
       <span className="grid-edit-bar-title">Editing layout</span>
-      <span className="grid-edit-bar-hint">Drag a panel to move it · drag its edge or corner to resize</span>
+      <span className="grid-edit-bar-hint">Drag: move · Edge: resize</span>
       <AddPanelMenu />
       <button type="button" className="ui-button chip is-primary" onClick={() => setEditing(false)}>
         Done
@@ -184,14 +184,13 @@ function EmptyGrid() {
   const applyPreset = useLayoutStore((s) => s.applyPreset);
   return (
     <div className="grid-empty">
-      <strong>Your grid is empty</strong>
-      <span>Add panels while editing, or start from a preset.</span>
+      <strong>Empty grid</strong>
       <div className="grid-empty-actions">
         <button type="button" className="ui-button chip" onClick={() => setEditing(true)}>
           Edit layout
         </button>
         <button type="button" className="ui-button chip is-primary" onClick={() => applyPreset("order-flow")}>
-          Use Order flow preset
+          Order flow preset
         </button>
       </div>
     </div>

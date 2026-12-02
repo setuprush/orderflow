@@ -102,7 +102,7 @@ function RecordingList() {
         {error && <div className="menu-empty">{error}</div>}
         {!error && items === null && <div className="menu-empty">Loading…</div>}
         {!error && items?.length === 0 && (
-          <div className="menu-empty">No recordings yet. Press Rec to capture the live stream; replay it here later at 1×, 5× or 20×.</div>
+          <div className="menu-empty">No recordings</div>
         )}
         <ul className="recording-list">
           {items?.map((meta) => {

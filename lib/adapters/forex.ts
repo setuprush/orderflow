@@ -35,7 +35,7 @@ abstract class ForexAdapter extends BaseExchangeAdapter {
     id = `${this.venue}-${timestamp}`,
   ): void {
     if (!isForexMarketOpen(new Date(timestamp))) {
-      this.reportError("MARKET CLOSED 🚫", "MARKET CLOSED 🚫");
+      this.reportError("Market closed", "Market closed");
       return;
     }
     if (!Number.isFinite(bid) || !Number.isFinite(ask) || bid <= 0 || ask <= 0 || ask < bid) return;
