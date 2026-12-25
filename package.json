@@ -1,0 +1,52 @@
+{
+  "name": "setuprush-orderflow",
+  "version": "2.7.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "jest",
+    "sync:themes": "node scripts/sync-themes.mjs",
+    "check:themes": "node scripts/sync-themes.mjs --check"
+  },
+  "dependencies": {
+    "@siebly/htx-api": "1.0.8",
+    "@siebly/hyperliquid-api": "1.0.3",
+    "@siebly/kraken-api": "1.1.10",
+    "@types/ws": "^8.18.2",
+    "binance": "3.6.12",
+    "bitget-api": "3.2.8",
+    "bybit-api": "4.8.5",
+    "coinbase-api": "1.3.1",
+    "gateio-api": "1.6.9",
+    "kucoin-api": "2.6.10",
+    "lucide-react": "1.59.0",
+    "next": "16.4.6",
+    "okx-api": "3.2.10",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-grid-layout": "2.3.0",
+    "ws": "^8.22.0",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "jest": "^30.5.2",
+    "tailwindcss": "^4",
+    "ts-jest": "^29.4.14",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "@siebly/kraken-api": {
+      "axios": "1.21.1"
+    }
+  }
+}
